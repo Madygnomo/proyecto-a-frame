@@ -1,0 +1,146 @@
+<html>
+  <head>
+    <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+    <script src="https://unpkg.com/@c-frame/aframe-particle-system-component@1.2.x/dist/aframe-particle-system-component.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aframe-simple-sun-sky@^1.2.2/simple-sun-sky.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.5.0/dist/aframe-extras.min.js"></script>
+  
+    <script src="grid-glitch.js"></script>
+    <style>
+      #play-overlay {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        z-index: 999;
+        padding: 10px 20px;
+        background: rgba(0,0,0,0.7);
+        color: white;
+        border: 1px solid white;
+        cursor: pointer;
+        font-family: sans-serif;
+        border-radius: 5px;
+      }
+    </style>
+
+    <script>
+        window.addEventListener('click', function () {
+            var sceneEl = document.querySelector('a-scene');
+            //if (sceneEl.audioListener) {
+              //  sceneEl.audioListener.context.resume();
+            //}
+        }, { once: true }); // 'once: true' ensures this only runs on the very first click
+    </script>
+   
+  </head>
+  <body>
+    <button id="play-overlay">Activar Sonido</button>
+
+    <a-scene renderer="physicallyCorrectLights: true; exposure: 1.2;" fog="type: exponential; color: #7a8a99; density: 0.15">
+      <a-assets>
+         
+        <audio id="ventana" src="assets/audios/La ventana donde escuchaba la ciudad sin verla.m4a"
+                preload="auto" loop="true"></audio>
+        <!--Scene-->
+        
+        <img id="grass-texture" src="https://raw.githubusercontent.com/aframevr/sample-assets/master/assets/images/terrain/grasslight-big.jpg">
+        <img id="grass-normal" src="https://raw.githubusercontent.com/aframevr/sample-assets/master/assets/images/terrain/grasslight-big-nm.jpg">
+        
+        
+        <!--Sonidos-->
+
+        <audio id="ambiente" src="assets/audios/el-ultimo-bus.ogg" preload="auto" loop="true"></audio>
+        
+        <!--Videos-->
+        
+        <video id="miki-video" autoplay="true" loop="true" muted="true" src="https://64.media.tumblr.com/de22b6ac8af483370c3dc1f00b233669/f020466219b9d2e0-0a/s640x960/990de5f3136dd6485cc56b65f937ccbf0b25c89e.mp4" crossorigin="anonymous"></video>
+
+        <!--Imagenes
+        <img id="sky" src="https://live.staticflickr.com/65535/54783908056_80ab81a288_c.jpg">
+        -->
+        <img  id="palo" src="https://upload.wikimedia.org/wikipedia/commons/5/57/Plaza_De_Mercado_El_Cacique_%28115317073%29.jpeg">
+        <img id="centro" src="https://cdn.pixabay.com/photo/2012/03/08/02/12/bogota-22502_1280.jpg">
+        <img id="Firulais" src="https://cdn.pixabay.com/photo/2020/07/11/05/08/indian-dog-5392796_1280.jpg">
+        <img id="Pasillo" src="https://cdn.pixabay.com/photo/2012/08/14/17/52/bogota-54437_1280.jpg">
+        <img id="Lideres" src="https://cdn.pixabay.com/photo/2019/12/14/04/35/police-4694175_1280.jpg">
+        <img id="mojado"  src="https://live.staticflickr.com/4119/4829165000_2ea17a9624_b.jpg">
+        <img id="ajedrez" src="assets/images/ajedrez.jpg">
+        <img id="cddbolivar" src="assets/images/bolivar.jpg">
+        <img id="calle" src="assets/images/calle.jpg">
+        <img id="calle1" src="assets/images/calle1.jpg">
+        <img id="doggo" src="assets/images/Firulais.jpg">
+        
+
+        <!-- 3D Models -->
+        <a-asset-item id="bunuelo" src="assets/models/bunuelo.glb"></a-asset-item>
+        <a-asset-item id="mesa" src="assets/models/Mesa poker.glb"></a-asset-item>
+        <a-asset-item id="silla" src="assets/models/Silla poker.glb"></a-asset-item>
+        <a-asset-item id="almojabana" src="assets/models/Almojabana.glb"></a-asset-item>
+        <a-asset-item id="llavero" src="assets/models/Llavero.glb"></a-asset-item>
+        <a-asset-item id="loro" src="assets/models/Loro.glb"></a-asset-item>
+        <a-asset-item id="mecedora" src="assets/models/Mecedora.glb"></a-asset-item>
+        <a-asset-item id="pandeyuca" src="assets/models/Pandeyuca.glb"></a-asset-item>
+        <a-asset-item id="talcual" src="assets/models/Peluche Tal cual.glb"></a-asset-item>
+        <a-asset-item id="sombrero" src="assets/models/Sombrero volteao.glb"></a-asset-item>
+        <a-asset-item id="taza" src="assets/models/Taza de cafe.glb"></a-asset-item>
+
+      </a-assets>
+      <!-- 🌧 LLUVIA -->
+      <a-entity particle-system="preset: rain; color: #efefef; particleCount: 5000; size: 0.4"></a-entity>
+      <a-simple-sun-sky sun-position="1 0.4 0"></a-simple-sun-sky>
+      <!-- IMAGES -->
+
+      <a-plane src="#palo" position="-2.8706 3.64613 -6.65627" height="3.5" width="4" id="palo" scale="1.48 1 1"></a-plane>
+      <a-plane src="#mojado" id="mojado" position="-5.80758 2.53555 -2.3547" height="3.5" width="4" scale="1.48 1 1" rotation="0 90 0"> </a-plane>
+      <a-plane id="grass-floor" scale="5 5 5" position="0 0 -4" rotation="-90 0 0" width="4" height="4" src="#grass-texture" normal-map="#grass-normal" repeat="2 2" normal-texture-repeat="2 2"></a-plane>
+      <a-plane id="transmilenio-plane" src="#centro" position="4 1.5 -3" rotation="0 -20 0" width="3" height="2"></a-plane>
+      <a-entity id="Firulais" geometry="primitive: plane; height: 1.4; width: 2.19" position="5.18201 1.17151 4.27851" material="src: #Firulais" rotation="0 -89.48855914809789 0" onclick="iniciarAudio()"></a-entity>
+      <a-entity id="Lideres" geometry="primitive: plane; height: 1.5; width: 2.74" position="4.75377 1.35897 1.81116" material="src: #Lideres" rotation="0 -89.36881096891554 0"></a-entity>      
+      
+      <!-- Fotos -->
+      <a-plane src="#ajedrez" position="-3 1.5 0" rotation="0 90 0" width="3" height="2"></a-plane>
+      <a-plane src="#cddbolivar" position="3 1.5 0" rotation="0 -90 0" width="3" height="2"></a-plane>
+      <a-plane src="#calle" position="-3 1.5 3" rotation="0 90 0" width="3" height="2"></a-plane>
+      <a-plane src="#calle1" position="3 1.5 3" rotation="0 -90 0" width="3" height="2"></a-plane>
+      <a-plane src="#doggo" position="0 1.5 5" rotation="0 180 0" width="3" height="2"></a-plane>
+     
+     <!-- VIDEOS -->
+
+      
+
+     <!-- ENVIROMENT 
+      <a-sky color="aqua"></a-sky>
+      --> 
+            
+      <!-- 3D Models -->
+      <a-entity id="bunuelo" gltf-model="assets/models/bunuelo.glb" position="-2.36191 0.96106 -2.43751" scale="0.08 0.08 0.08"></a-entity>
+      <a-entity id="mesa" gltf-model="assets/models/Mesa poker.glb" position="-2 0.00739 -3" rotation="0 -180 0" scale="1 1.24 1"></a-entity>
+      <a-entity id="silla" gltf-model="assets/models/Silla poker.glb" position="-0.84964 -0.00196 -3" rotation="0 -31.030000000000005 0"></a-entity>
+      <a-entity id="silla" gltf-model="assets/models/Silla poker.glb" position="-2.1774 0.01233 4.25033" rotation="0 150 0"></a-entity>
+      <a-entity id="llavero" gltf-model="assets/models/Llavero.glb" position="-0.96677 0.5659 -2.76973" scale="0.015 0.015 0.015" rotation="-80.19 49.88 0"></a-entity>
+      <a-entity id="mecedora" gltf-model="assets/models/Mecedora.glb" position="2.06898 0.04155 -3" scale="0.03 0.03 0.03" rotation="0 -28.8 0"></a-entity>
+      <a-entity id="pandeyuca" gltf-model="assets/models/Pandeyuca.glb" position="-1.53038 0.94263 -3.00569" scale="0.1 0.1 0.1" rotation="-5.05 -35.76 -3.34"></a-entity>
+      <a-entity id="talcual" gltf-model="assets/models/Peluche Tal cual.glb" position="2.04567 0.45289 -2.96854" scale="6 6 6" rotation="-10.32 -29.200000000000003 -0.33"></a-entity>
+      <a-entity id="almojabana" gltf-model="assets/models/Almojabana.glb" position="-1.99673 0.90409 -2.5337" scale="0.1 0.1 0.1" rotation="-10.32 -29.200000000000003 -0.33"></a-entity>
+      <a-entity id="sombrero" gltf-model="assets/models/Sombrero volteao.glb" position="-1.99673 0.90409 -2.5337" scale="0.1 0.1 0.1" rotation="-10.32 -29.200000000000003 -0.33"></a-entity>
+      <a-entity id="taza" gltf-model="assets/models/Taza de cafe.glb" position="1.88547 0.52318 -2.64952" scale="0.002 0.002 0.002" rotation="-10.32 -42.63 -0.33"></a-entity>
+    
+      <!-- Sonidos Espaciales -->
+      <a-entity sound="src: #ventana; autoplay: true; loop: true; volume: 1" position="10 1.6 0"></a-entity>
+      <a-entity sound="src: #ambiente; autoplay: true; loop: true; volume: 0.5"></a-entity>
+
+    </a-scene>
+
+    <script>
+      // Lógica para el botón de play
+      const btn = document.getElementById('play-overlay');
+      const video = document.getElementById('miki-video');
+      btn.addEventListener('click', () => {
+        video.muted = false; // Desactivar el silencio
+        video.play();        // Asegurar la reproducción con audio
+        btn.style.display = 'none'; // Ocultar después de iniciar
+      });
+    </script>
+  </body>
+</html>
+
+    
